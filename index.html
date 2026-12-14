@@ -1675,7 +1675,9 @@ const GREETINGS_DONE = {
 
     function setSelectValue(id, value) {
         const el = document.getElementById(id);
-        const has = Array.from(el.options).some(o => (o.value || o.text) === value);
+        // value属性のない<option>は、その表示文字がvalueになる。
+        // 「サブ部位なし」は value="" なので、表示文字で比べると空値が一致せず、前の選択が残っていた。
+        const has = Array.from(el.options).some(o => o.value === value);
         if (has) el.value = value;
     }
 
